@@ -28,14 +28,11 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Stack(
-          children: [
-            // Fixed Background Header
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: Container(
+        child: SingleChildScrollView(
+          child: Stack(
+            children: [
+              // Scrollable Background Header
+              Container(
                 height: 250,
                 decoration: const BoxDecoration(
                   color: Color(0xFF00529C), 
@@ -45,27 +42,27 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            
-            // Scrollable Content
-            Column(
-              children: [
-                _buildHeader(),
-                Expanded(
-                  child: ListView(
+              
+              // Content
+              Column(
+                children: [
+                  _buildHeader(),
+                  Padding(
                     padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 20.0),
-                    children: [
-                      _buildAccountCard(),
-                      const SizedBox(height: 30), // Increased spacing between Account Card and Menu Grid
-                      _buildMenuGrid(),
-                      const SizedBox(height: 30), // Increased spacing between Menu grid and Promo
-                      _buildPromoSection(),
-                    ],
+                    child: Column(
+                      children: [
+                        _buildAccountCard(),
+                        const SizedBox(height: 30), // Increased spacing between Account Card and Menu Grid
+                        _buildMenuGrid(),
+                        const SizedBox(height: 30), // Increased spacing between Menu grid and Promo
+                        _buildPromoSection(),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: _buildBottomNavigationBar(),
