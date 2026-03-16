@@ -30,19 +30,24 @@ class HomePage extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           children: [
-            // Background Header
-            Container(
-              height: 250,
-              decoration: const BoxDecoration(
-                color: Color(0xFF00529C), 
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(30),
-                  bottomRight: Radius.circular(30),
+            // Fixed Background Header
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                height: 250,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF00529C), 
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(30),
+                    bottomRight: Radius.circular(30),
+                  ),
                 ),
               ),
             ),
             
-            // Content
+            // Scrollable Content
             Column(
               children: [
                 _buildHeader(),
