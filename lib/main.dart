@@ -48,12 +48,12 @@ class HomePage extends StatelessWidget {
                 _buildHeader(),
                 Expanded(
                   child: ListView(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 20.0),
                     children: [
                       _buildAccountCard(),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 30), // Increased spacing between Account Card and Menu Grid
                       _buildMenuGrid(),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 30), // Increased spacing between Menu grid and Promo
                       _buildPromoSection(),
                     ],
                   ),
