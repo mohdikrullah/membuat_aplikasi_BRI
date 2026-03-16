@@ -35,7 +35,14 @@ class HomePage extends StatelessWidget {
               Container(
                 height: 250,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF00529C), 
+                  gradient: LinearGradient(
+                    colors: [
+                      Color(0xFF00529C), // Darker BRI Blue
+                      Color(0xFF0075C9), // Lighter BRI Blue
+                    ],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
                   borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(30),
                     bottomRight: Radius.circular(30),
@@ -128,10 +135,10 @@ class HomePage extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withAlpha(26),
-            blurRadius: 10,
-            spreadRadius: 2,
-            offset: const Offset(0, 5),
+            color: Colors.black.withAlpha(40), // Slightly darker shadow for more pop
+            blurRadius: 15, // Higher blur radius for a 'softer' deeper shadow
+            spreadRadius: 4, // Larger spread
+            offset: const Offset(0, 8), // Pushed lower on the Y-axis
           ),
         ],
       ),
