@@ -5,7 +5,7 @@ void main() {
 }
 
 class BrimoApp extends StatelessWidget {
-  const BrimoApp({Key? key}) : super(key: key);
+  const BrimoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class BrimoApp extends StatelessWidget {
 }
 
 class HomePage extends StatelessWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +120,7 @@ class HomePage extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withAlpha(26),
             blurRadius: 10,
             spreadRadius: 2,
             offset: const Offset(0, 5),
@@ -204,7 +204,7 @@ class HomePage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: menuItems[index]['color'].withOpacity(0.1),
+                color: (menuItems[index]['color'] as Color).withAlpha(26),
                 shape: BoxShape.circle,
               ),
               child: Icon(
