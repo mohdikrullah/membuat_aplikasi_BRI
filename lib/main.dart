@@ -52,8 +52,9 @@ class HomePage extends StatelessWidget {
                     children: [
                       _buildAccountCard(),
                       const SizedBox(height: 20),
-                      // Placeholders for future components
-                      const Center(child: Text("Menu Grid Placeholder")),
+                      _buildMenuGrid(),
+                      const SizedBox(height: 20),
+                      _buildPromoSection(),
                     ],
                   ),
                 ),
@@ -172,6 +173,106 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildMenuGrid() {
+    final List<Map<String, dynamic>> menuItems = [
+      {'icon': Icons.sync_alt, 'label': 'Transfer', 'color': Colors.blue},
+      {'icon': Icons.account_balance_wallet, 'label': 'BRIVA', 'color': Colors.blue},
+      {'icon': Icons.electrical_services, 'label': 'Listrik', 'color': Colors.orange},
+      {'icon': Icons.phone_android, 'label': 'Pulsa/Data', 'color': Colors.red},
+      {'icon': Icons.credit_card, 'label': 'E-Wallet', 'color': Colors.purple},
+      {'icon': Icons.receipt_long, 'label': 'Tagihan', 'color': Colors.green},
+      {'icon': Icons.train, 'label': 'KAI', 'color': Colors.orangeAccent},
+      {'icon': Icons.more_horiz, 'label': 'Lainnya', 'color': Colors.grey},
+    ];
+
+    return GridView.builder(
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 4,
+        childAspectRatio: 0.8,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 15,
+      ),
+      itemCount: menuItems.length,
+      itemBuilder: (context, index) {
+        return Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: menuItems[index]['color'].withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                menuItems[index]['icon'],
+                color: menuItems[index]['color'],
+                size: 28,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              menuItems[index]['label'],
+              style: const TextStyle(fontSize: 12),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildPromoSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'Info & Promo Spesial',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            ),
+            Text(
+              'Lihat Semua',
+              style: TextStyle(color: const Color(0xFF00529C), fontSize: 14),
+            ),
+          ],
+        ),
+        const SizedBox(height: 15),
+        SizedBox(
+          height: 120,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: 3,
+            itemBuilder: (context, index) {
+              return Container(
+                width: 250,
+                margin: const EdgeInsets.only(right: 15),
+                decoration: BoxDecoration(
+                  color: Colors.blue[100 * (index % 4 + 1)],
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Center(
+                  child: Text(
+                    'Promo Banner ${index + 1}',
+                    style: TextStyle(
+                      color: Colors.blue[900],
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 30),
+      ],
     );
   }
 
